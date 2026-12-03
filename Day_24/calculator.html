@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input onkeyup="handleInput1(event)">
+    <select onchange="handleOperatorChange(event)">
+        <option>+</option>
+        <option>-</option>
+    </select>
+    <input onkeyup="handleInput2(event)">
+    <button onclick="handleResult()">=</button>
+    <span id="answer-container">0</span>
+
+    <script>
+        let val1 = 0;
+        let val2 = 0;
+        let op = '+';
+        function handleInput1(e){
+            val1 = e.target.value;
+        }
+        function handleInput2(e){
+            val2 = e.target.value;
+        }
+        function handleOperatorChange(e){
+            op = e.target.value;
+        }
+        function handleResult(){
+            let res = 0;
+            if(op=='+'){
+                res = Number(val1) + Number(val2);
+            }
+            else if(op=='-'){
+                res = Number(val1) - Number(val2);
+            }
+            document.getElementById('answer-container').innerText = res;
+        }
+
+    </script>
+</body>
+
+</html>
